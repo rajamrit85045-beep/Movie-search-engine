@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FilmFinder | Movie Search Engine</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="search-panel" aria-label="Movie search">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">Internship mini project</p>
+            <h1>Movie Search Engine</h1>
+            <p class="subtitle">Search movies by title, genre, year, rating, director, and cast.</p>
+          </div>
+          <button class="icon-button" id="resetButton" type="button" aria-label="Reset filters" title="Reset filters">
+            &#8635;
+          </button>
+        </div>
+
+        <div class="search-box">
+          <span aria-hidden="true">&#128269;</span>
+          <input id="searchInput" type="search" placeholder="Search title, cast, director, or keyword" autocomplete="off">
+        </div>
+
+        <div class="controls-grid">
+          <label>
+            Genre
+            <select id="genreFilter">
+              <option value="all">All genres</option>
+            </select>
+          </label>
+          <label>
+            Year
+            <select id="yearFilter">
+              <option value="all">All years</option>
+              <option value="2020s">2020s</option>
+              <option value="2010s">2010s</option>
+              <option value="2000s">2000s</option>
+              <option value="1990s">1990s</option>
+              <option value="classic">Before 1990</option>
+            </select>
+          </label>
+          <label>
+            Rating
+            <select id="ratingFilter">
+              <option value="0">Any rating</option>
+              <option value="8.5">8.5+</option>
+              <option value="8">8.0+</option>
+              <option value="7.5">7.5+</option>
+            </select>
+          </label>
+          <label>
+            Sort
+            <select id="sortSelect">
+              <option value="match">Best match</option>
+              <option value="rating">Highest rated</option>
+              <option value="year">Newest</option>
+              <option value="title">A to Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="quick-filters" aria-label="Quick filters">
+          <button class="chip active" type="button" data-tag="all">All</button>
+          <button class="chip" type="button" data-tag="mind-bending">Mind-bending</button>
+          <button class="chip" type="button" data-tag="feel-good">Feel-good</button>
+          <button class="chip" type="button" data-tag="award-winning">Award-winning</button>
+          <button class="chip" type="button" data-tag="family">Family</button>
+        </div>
+
+        <div class="stats-bar">
+          <div>
+            <strong id="resultCount">0</strong>
+            <span>matches</span>
+          </div>
+          <div>
+            <strong id="watchlistCount">0</strong>
+            <span>saved</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-area" aria-label="Search results">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Movie catalog</p>
+            <h2>Search results</h2>
+          </div>
+          <button class="text-button" id="watchlistToggle" type="button">Show watchlist</button>
+        </div>
+        <div id="resultsGrid" class="results-grid"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <h3>No movies found</h3>
+          <p>Try a different title, lower the rating, or clear one of the filters.</p>
+        </div>
+      </section>
+    </main>
+
+    <template id="movieCardTemplate">
+      <article class="movie-card">
+        <div class="poster" aria-hidden="true">
+          <canvas width="360" height="540"></canvas>
+          <span class="rating-badge"></span>
+        </div>
+        <div class="movie-body">
+          <div class="movie-topline">
+            <h3></h3>
+            <button class="save-button" type="button" aria-label="Save movie" title="Save movie">&#9734;</button>
+          </div>
+          <p class="meta"></p>
+          <p class="description"></p>
+          <div class="tag-row"></div>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
